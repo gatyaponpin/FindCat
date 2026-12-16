@@ -1,0 +1,41 @@
+/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 1/3, seed minute-long-game-where-you-a54a·c11bf031·2026-12-15·r0) · redesign: restyle
+ * nav: kept (none, single screen) · signature: the five card-stock boxes, pressed and lifted, each a different accent, with the win set in Chillax display
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 · scope: app */
+/* Hallmark · pre-emit critique: P5 H4 E4 S3 R4 V4 · weakest: S, any Hum game screen could look near this; led the identity with the 5-colour card-stock box grid and a typographic reveal of the win where the cat glyph used to sit */
+/* Hallmark · answered F4 · .btn--ghost is a card-stock paper button in --color-card, not a second signal fill; it is a quiet variant beside the single pear primary · the two never sit side by side (primary is inside .message, ghost sits in .footer-actions) */
+@import url('https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap');
+@import url('./tokens.css');
+@import url('./base.css');
+
+:root {
+  --box-stroke: 2px;
+  --box-edge: 6px;
+  --paper-grain:
+    radial-gradient(1px 1px at 20% 15%, oklch(80% 0.03 90 / 0.18) 0, transparent 2px),
+    radial-gradient(1px 1px at 65% 40%, oklch(80% 0.03 90 / 0.14) 0, transparent 2px),
+    radial-gradient(1px 1px at 40% 80%, oklch(80% 0.03 90 / 0.16) 0, transparent 2px),
+    radial-gradient(1px 1px at 85% 70%, oklch(80% 0.03 90 / 0.12) 0, transparent 2px);
+}
+
+body {
+  background: var(--paper-grain), var(--color-paper);
+  background-size: 160px 160px, 220px 220px, 180px 180px, 200px 200px;
+  min-height: 100dvh;
+}
+
+/* Vue <transition name="rules"> — kept out of the scoped block so html.js scoping (gate 62) matches */
+html.js .rules-enter-from,
+html.js .rules-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.rules-enter-active,
+.rules-leave-active {
+  transition: opacity var(--dur-micro) var(--ease-snap), transform var(--dur-micro) var(--ease-snap);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rules-enter-active,
+  .rules-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+}
